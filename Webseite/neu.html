@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Von Delphi nach Darmstadt – Digitale Ausstellung</title>
+<style>
+:root {
+  --bg: #f4f1ec;
+  --bg2: #ded8cc;
+  --text: #2e2e2b;
+  --accent: #8b6f3d;
+  --card: rgba(255,255,255,0.8);
+}
+
+* {box-sizing: border-box;}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-family: Georgia,"Times New Roman",serif;
+  color: var(--text);
+  background: linear-gradient(180deg,var(--bg),var(--bg2));
+  line-height: 1.65;
+  scroll-behavior: smooth;
+}
+
+/* Top Navigation */
+.topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(255,255,255,0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topnav .logo h1 {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.topnav .nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.topnav .nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.topnav .nav-links a:hover {
+  color: var(--accent);
+}
+
+.topnav .lang-switch button {
+  margin-left: 0.5rem;
+  border: 1px solid #888;
+  background: none;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.topnav .lang-switch button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media(max-width: 768px) {
+  .topnav {flex-direction: column; align-items: flex-start;}
+  .topnav .nav-links {flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem;}
+}
+
+/* Hero-Bild (Fullscreen) */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  background: url('anfang.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.hero-overlay {
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 12px;
+  max-width: 70%;
+}
+
+.hero-overlay h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 0.5rem;
+}
+
+.hero-overlay p {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* Sections */
+section {
+  max-width: 980px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+section h2 {
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 0.6rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 1.8rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.card p, .lead {
+  margin-bottom: 1rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+figure {
+  margin: 1.6rem 0;
+}
+
+figure img {
+  width: 100%;
+  border-radius: 12px;
+  filter: grayscale(15%);
+}
+
+figcaption {
+  font-size: .85rem;
+  color: #555;
+  margin-top: .4rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.lead {
+  max-width:960px;
+  margin: 0.5rem 0 2rem;
+  font-size: 1.15rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Tooltip für Fachbegriffe */
+.tooltip {
+  position: relative;
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 220px;
+  background-color: rgba(0,0,0,0.8);
+  color: #fff;
+  text-align: left;
+  padding: 0.5rem;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 10;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.85rem;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  font-size: .85rem;
+  color:#555;
+  padding: 3rem 1rem;
+}
+.source-toggle {
+  margin-top: 1.5rem;
+  background: none;
+  border: 1px solid var(--accent);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.source-box {
+  display: none;
+  margin-top: 1rem;
+}
+
+.source-box.open {
+  display: block;
+}
+
+
+.figure-wrapper {
+  position: relative;
+}
+
+.img-source {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  background: rgba(350,100,100,1);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  cursor: help;
+}
+
+.img-source span {
+  display: none;
+}
+
+.img-source:hover span {
+  display: inline;
+}
+.figure-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.figure-row figure {
+  flex: 1 1 45%;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<header class="topnav">
+  <div class="logo">
+    <h1 data-de>Von Delphi nach Darmstadt</h1>
+    <h1 data-en style="display:none">From Delphi to Darmstadt</h1>
+  </div>
+  <nav class="nav-links">
+    <a href="#marmaria" data-de>Marmaria</a>
+    <a href="#tholos" data-de>Tholos</a>
+    <a href="#schatzhaus" data-de>Schatzhaus</a>
+    <a href="#athenatempel" data-de>Athenatempel</a>
+    <a href="#marmaria" data-en style="display:none">Marmaria</a>
+    <a href="#tholos" data-en style="display:none">Tholos</a>
+    <a href="#schatzhaus" data-en style="display:none">Treasury</a>
+    <a href="#athenatempel" data-en style="display:none">Temple of Athena</a>
+  </nav>
+  <div class="lang-switch">
+</div>
+</header>
+
+<!-- Hero-Bild -->
+<section class="hero">
+  <div class="hero-overlay">
+    <h1 data-de>Von Delphi nach Darmstadt</h1>
+    <h1 data-en style="display:none">From Delphi to Darmstadt</h1>
+    <p data-de>Digitale Ausstellung zur Marmorsammlung von Richard Lepsius</p>
+    <p data-en style="display:none">Digital exhibition on Richard Lepsius’ marble collection</p>
+  </div>
+</section>
+
+<section>
+<p class="lead" data-de>Eine digitale Ausstellung zur Marmorsammlung von Richard Lepsius mit Fokus auf die <span class="tooltip">Marmaria
+  <span class="tooltiptext">Die untere Terrasse des Heiligtums der Athena Pronaia in Delphi</span>
+</span>, die untere Terrasse des Heiligtums der <span class="tooltip">Athena Pronaia
+  <span class="tooltiptext">Ein antikes Heiligtum der Göttin Athena in Delphi</span>
+</span> in Delphi.</p>
+<p class="lead" data-en style="display:none">A digital exhibition on the marble collection of Richard Lepsius, focusing on the <span class="tooltip">Marmaria
+  <span class="tooltiptext">The lower terrace of the sanctuary of Athena Pronaia in Delphi</span>
+</span>, the lower terrace of the sanctuary of <span class="tooltip">Athena Pronaia
+  <span class="tooltiptext">An ancient sanctuary of the goddess Athena in Delphi</span>
+</span> in Delphi.</p>
+</section>
+
+<section id="marmaria">
+<h2 data-de>Die Marmaria – Untere Terrasse</h2>
+<h2 data-en style="display:none">The Marmaria – Lower Terrace</h2>
+<div class="card">
+
+<figure class="figure-wrapper">
+  <img src="Plan_Delphi_full.jpg" alt="Lageplan Athena Heiligtum">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: https://upload.wikimedia.org/wikipedia/commons/7/78/Plan_Delphi_full.svg</span>
+  </div>
+
+  <figcaption>Abb. 2: Lageplan Athena Heiligtum</figcaption>
+</figure>
+
+<p data-de>Wir befinden uns auf der sogenannten <span class="tooltip">Marmaria
+  <span class="tooltiptext">Die untere Terrasse des Heiligtums der Athena Pronaia</span>
+</span>, der unteren Terrasse (siehe E) des Heiligtums der <span class="tooltip">Athena Pronaia
+  <span class="tooltiptext">Heiligtum der Göttin Athena in Delphi</span>
+</span>, östlich der Hauptanlagen von Delphi, dem Bereich, den Pilger zuerst betraten, bevor sie zum Apollon-Orakel gelangten.</p>
+<p data-en style="display:none">We are at the so-called <span class="tooltip">Marmaria
+  <span class="tooltiptext">The lower terrace of the sanctuary of Athena Pronaia</span>
+</span>, the lower terrace (see E) of the sanctuary of <span class="tooltip">Athena Pronaia
+  <span class="tooltiptext">Sanctuary of the goddess Athena in Delphi</span>
+</span>, east of Delphi’s main sanctuary.</p>
+
+<figure class="figure-wrapper">
+  <img src="lageplanneu.jpg" alt="Lageplan Marmaria">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: Eigene Darstellung, Anlehnung an: https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Plan_Delphi_Sanctuary_of_Athena_Pronaia.svg/2560px-Plan_Delphi_Sanctuary_of_Athena_Pronaia.svg.png</span>
+  </div>
+
+  <figcaption>Abb. 3: Lageplan Untere Terasse</figcaption>
+</figure>
+
+
+</div>
+</section>
+
+<section id="tholos">
+<h2 data-de>Der <span class="tooltip">Tholos
+  <span class="tooltiptext">Ein kreisrunder Tempel im Heiligtum der Athena Pronaia</span>
+</span></h2>
+<h2 data-en style="display:none">The <span class="tooltip">Tholos
+  <span class="tooltiptext">A circular temple in the sanctuary of Athena Pronaia</span>
+</span></h2>
+
+
+<button class="source-toggle" onclick="toggleSources('sources-tholos')">
+  Quellen anzeigen
+</button>
+
+<div class="source-wrapper">
+  <div class="source-box card" id="sources-tholos">
+    <ul>
+      <li>Originalveröffentlichung in:<em>Archäologischer Anzeiger, 2000, S. 99-107; Online-Veröffentlichung auf Propylaeum-DOK (2022), https://archiv.ub.uni-heidelberg.de/propylaeumdok/5481/1/Hoepfner_Zur_Tholos_in_Delphi_2000.pdf (letzter Zugriff 06.12.25)</em></li>
+      <li>D. Aita, V. Beatini, E. Garavaglia, V. Paris, A. Pizzigoni, and L. Sgambi: <em>THE STONE ROOF OF THE THOLOS OF ATHENA PRONAIA IN DELPHI: STRUCTURAL HYPOTHESES STARTING FROM FRAGMENTS OF MARBLE TILES, https://isprs-archives.copernicus.org/articles/XLVIII-M-2-2023/59/2023/isprs-archives-XLVIII-M-2-2023-59-2023.pdf(letzter Zugriff 06.12.25) </em></li>
+      <li>Hatzopoulos, John N., et al.: <em>"Use of various surveying technologies to 3D digital mapping and modelling of cultural heritage structures for maintenance and restoration purposes: The Tholos in Delphi, Greece." Mediterranean Archaeology and Archaeometry (2017)</em></li>
+      <li>Jean Bousquet: <em>Bulletin de Correspondance Hellénique 117-1  pp. 285-313, La tholos de Delphes et les mathématiques préeuclidiennes (1993), https://www.persee.fr/doc/bch_0007-4217_1993_num_117_1_1681?q=Tholos%20Delphi</em></li>
+      <li>D. Aita, V. Beatini, E. Garavaglia, V. Paris, A. Pizzigoni, and L. Sgambi: <em>THE STONE ROOF OF THE THOLOS OF ATHENA PRONAIA IN DELPHI: STRUCTURAL HYPOTHESES STARTING FROM FRAGMENTS OF MARBLE TILES, https://isprs-archives.copernicus.org/articles/XLVIII-M-2-2023/59/2023/isprs-archives-XLVIII-M-2-2023-59-2023.pdf(letzter Zugriff 06.12.25) </em></li>
+      <li>POMTOW, H.: <em>Die grosse tholos zu delphi und die bestimmung der delphischen rundbauten. Klio, 12, 281. Retrieved from https://www.proquest.com/scholarly-journals/die-grosse-tholos-zu-delphi-und-bestimmung-der/docview/1305190130/se-2 (1912) </em></li>
+
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+
+
+<p data-de>Errichtet um 380–360 v. Chr. im Heiligtum der Athena Pronaia, steht der kreisrunde Tempel mit umlaufender Säulenhalle exemplarisch für die spätklassische Rundarchitektur. Seine exponierte Lage auf der Marmaria, dem ersten Bereich des Heiligtums, verlieh dem Bau eine besondere repräsentative Bedeutung. Vitruv nennt Theodoros von Phokaia als Architekten. Die ursprüngliche Funktion des Tholos ist nicht eindeutig geklärt; vermutlich diente er als kultischer oder symbolischer Sonderbau. Heute ist das Monument nur fragmentarisch erhalten, einige Säulen wurden 1925 wieder aufgerichtet, zahlreiche Bauteile befinden sich im Archäologischen Museum von Delphi.</p>
+<p data-de>Besonders bemerkenswert ist die geometrische Konzeption des Tholos: Ein regelmäßiges Fünfeck bestimmte die Position der inneren Säulen sowie die konzentrische Gliederung des Marmorbodens.</p>
+<p data-en style="display:none">The Tholos, built around 380–360 BC, is one of Delphi’s most iconic monuments.</p>
+
+<figure class="figure-wrapper">
+  <img src="tholos_ansicht.jpg" alt="Tholos Ansicht">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: Eigene Darstellung, Anlehnung an: https://media01.stockfood.com/largepreviews/NDI0OTczNjY4/13708828-Tholos-von-Delphi-Tempel-der-Athena-Pronaia-Sonnenaufgang-Delphi-UNESCO-Welterbestaette-Phokis-Griechenland.jpg</span>
+  </div>
+
+  <figcaption>Abb. 4: Tholos – heutiger Erhaltungszustand</figcaption>
+</figure>
+
+<div class="gallery">
+
+
+<figure class="figure-wrapper">
+ <p data-de>Der Bau besitzt einen Durchmesser von etwa 13,5 bis 14,8 Metern und ruht auf einer dreistufigen Krepis. Eine ringförmige Säulenhalle aus zwanzig dorischen Säulen trug Architrav und Fries; darüber folgten Geison, Sima und ein marmornes Dach. Der Zugang zur südlich gelegenen Cella führte in einen Innenraum, dessen zylindrische Wand durch zehn korinthische Halbsäulen  gegliedert war. Die Verbindung dorischer Außengliederung mit korinthischer Innenordnung erzeugt einen
+ <img src="rekonstruktion.jpg" alt="Rekonstruktion">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: Eigene Darstellung, Anlehnung an: https://archiv.ub.uni-heidelberg.de/propylaeumdok/5481/1/Hoepfner_Zur_Tholos_in_Delphi_2000.pdf
+  </div>
+
+  <figcaption>Abb. 5: Rekonstruktion</figcaption>
+</figure>
+
+<figure class="figure-wrapper">
+ <p data-de>bewusst gesetzten architektonischen Kontrast. Besonders hervorzuheben ist die geometrische Konzeption des Tholos: Ein regelmäßiges Fünfeck bestimmte sowohl die Position der inneren Säulen als auch die konzentrische Gliederung des Marmorbodens. Das Verhältnis von Außenkreis zu Cellaring von 5 : 9 verweist auf eine hochentwickelte, vor-euklidische Planung. Der dekorative Schmuck des Tholos war außergewöhnlich reich: Der Metopenfries zeigte mythologische 
+ <img src="tholos_rekonstruktion.jpg" alt="Tholos Rekonstruktion">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: https://veronicasart.com/cult-center-of-delphi-its-history-oracles-greek-myths-architecture-and-art/
+  </div>
+
+  <figcaption>Abb. 6: Dekorfragmente</figcaption>
+</figure>
+
+<figure class="figure-wrapper">
+ <p data-de>Kampfszenen, während Sima und Dach mit Löwenkopf-Wasserspeiern, floralen Motiven und plastischen Akroterien versehen waren; auch der Innenraum war vermutlich aufwendig gestaltet. Als Baumaterial diente überwiegend pentelischer Marmor, ergänzt durch lokale Kalksteine und Tannenholz. Die komplexe Dachkonstruktion ist nur fragmentarisch überliefert; nach Hoepfner stabilisierte eine zweite umlaufende Sima das Dach, wobei die inneren Säulen vermutlich eine tragende Funktion übernahmen.
+ <img src="fragmente.jpg" alt="Fragmente">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: https://www.tandfonline.com/doi/epdf/10.1080/15583058.2024.2316289?needAccess=true
+  </div>
+
+  <figcaption>Abb. 6: Mamorziegel-, Simafragmente </figcaption>
+</figure>
+
+</div>
+</div>
+</section>
+
+<section id="schatzhaus">
+<h2 data-de>Schatzhaus der <span class="tooltip">Massalioten
+  <span class="tooltiptext">Eine antike griechische Kolonie in Südfrankreich (heutiges Marseille)</span>
+</span></h2>
+<h2 data-en style="display:none">Treasury of the <span class="tooltip">Massalians
+  <span class="tooltiptext">An ancient Greek colony in southern France (modern-day Marseille)</span>
+</span></h2>
+
+<button class="source-toggle" onclick="toggleSources('sources-schatzhaus')">
+  Quellen anzeigen
+</button>
+
+<div class="source-box card" id="sources-schatzhaus">
+  <ul>
+      <li>Le Trésor des Athéniens: <em> Online unter: https://delphi.culture.gr/le-tresor-des-atheniens/. Zugriff 10.11.2025</em></li>
+     <li>Didier Laroche, Marie-Dominique Nenna: <em> Études sur les trésors en poros á Delphes (1993). Publications de l´Institut Francois d Études Annatoliennes. S. 227-245. Online unter https://www.persee.fr/doc/anatv_1013-9559_1993_act_3_1_901?q=études sur les tresors. letzter (Zugriff 10.11.2025) </em></li>
+     <li>Delphi - die Schatzhäuser entlang der Heiligen Straße: <em> Online unter: https://www.alaturka.info/de/griechenland/delphi/3651-delphi-die-schatzhaeuser-entlang-der-heiligen-strasse. (letzter Zugriff 10.11.2025)</em></li>
+     <li>Temple of Athena Pronaia:<em> Online unter: https://en.wikipedia.org/wiki/Temple_of_Athena_Pronaia (letzter Zugriff 10.11.2025)</em></li>
+     <li>Maud, Mulliez; Philippe, Jockey; Vicitore: <em> Virtuelle Rekonstruktion und experimenteller Versuch in der Archäologie: Die Massalian Schatzkammer in Delphi (2013),Online unter: https://diglib.eg.org/items/a77ff661-6d02-443f-9962-3ef84974e1ff. (Zugriff 06.12.2025) </em></li> 
+
+  </ul>
+</div>
+
+<div class="card">
+
+  <span class="tooltiptext">Eine antike griechische Kolonie in Südfrankreich (heutiges Marseille)</span>
+</span> Das Schatzhaus ist ein kleiner Tempelbau in Form eines rechteckigen Gebäudes mit einer Vorhalle, dem sogenannten Pronaos. Der Pronaos wird von zwei Säulen getragen, die zwischen den Vorwänden stehen – das ist der sogenannte „Anten“-Stil. Hinter der Vorhalle liegt die Cella, in der die wertvollen Weihgaben gelagert wurden. Besonders charakteristisch sind die äolischen Kapitelle, die eine Variante der frühen Säulenabschlüsse darstellen, und der dekorative Fries, der Kampfszenen zwischen Amazonen und Kentauren zeigt – typische Motive der archaischen Zeit. Als Baumaterial verwendeten die Erbauer hauptsächlich parischen Marmor, der wegen seiner hellen Farbe und feinen Körnung besonders geschätzt wurde. Marmor eignete sich hervorragend für die feine Bearbeitung der Ornamente und Kapitelle. Die Fundamente sind hingegen aus lokalem Kalkstein, der eine stabile Basis auf dem abschüssigen Gelände von Delphi bietet. Diese Kombination aus hochwertigen Materialien und regionaler Verfügbarkeit zeigt das technische Können und die Wertschätzung für das Bauwerk.</p>
+<p data-en style="display:none">The treasury of the <span class="tooltip">Massalians
+  <span class="tooltiptext">An ancient Greek colony in southern France (modern-day Marseille)</span>
+</span> is located east of the Tholos and dates to around 510 BC. It served to house votive offerings.</p>
+
+<figure class="figure-wrapper">
+  <img src="Schatzhaus.jpg" alt="Schatzhaus">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Remains_of_the_Treasury_of_the_Massalians_in_the_Sanctuary_of_Athena_Pronaia_on_October_4%2C_2020.jpg/1280px-Remains_of_the_Treasury_of_the_Massalians_in_the_Sanctuary_of_Athena_Pronaia_on_October_4%2C_2020.jpg</span>
+  </div>
+
+  <figcaption>Abb. 7: Schatzhaus der Massalioten</figcaption>
+</figure>
+
+
+<div class="gallery">
+
+<figure class="figure-wrapper">
+<p data-de><img src="Giebeldekor.jpg" alt="Giebeldekor">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: https://delphitours.gr/wp-content/uploads/2021/04/921dt2.jpg</span>
+  </div>
+
+  <figcaption>Abb. 8: Giebeldekor</figcaption>
+</figure>
+
+
+<figure><p data-de>Das Schatzhaus ist ein kleiner Tempelbau in Form eines rechteckigen Gebäudes mit einer Vorhalle, dem sogenannten Pronaos. Der Pronaos wird von zwei Säulen getragen, die zwischen den Vorwänden stehen – das ist der sogenannte „Anten“-Stil. Hinter der Vorhalle liegt die Cella, in der die wertvollen Weihgaben gelagert wurden. Besonders charakteristisch sind die äolischen Kapitelle, die eine Variante der frühen Säulenabschlüsse darstellen, und der dekorative Fries, der Kampfszenen zwischen Amazonen und Kentauren zeigt – typische Motive der archaischen Zeit. Als Baumaterial verwendeten die Erbauer hauptsächlich parischen Marmor, der wegen seiner hellen Farbe und feinen Körnung besonders geschätzt wurde. Marmor eignete sich hervorragend für die feine Bearbeitung der Ornamente und Kapitelle. Die Fundamente sind hingegen aus lokalem Kalkstein, der eine stabile Basis auf dem abschüssigen Gelände von Delphi bietet. Diese Kombination aus hochwertigen Materialien und regionaler Verfügbarkeit zeigt das technische Können und die Wertschätzung für das Bauwerk.</figure>
+</div>
+</figure>
+</div>
+<div class="schatzhaus-layout">
+</div>
+</section>
+
+<section id="athenatempel">
+<h2 data-de>Der Athenatempel</h2>
+<h2 data-en style="display:none">Temple of Athena</h2>
+<button class="source-toggle" onclick="toggleSources('sources-athena')">
+  Quellen anzeigen
+</button>
+
+<div class="source-box card" id="sources-athena">
+  <ul>
+      <li>George, R. (2025):<em>The museum of the Goddess Athena; Sanctuary of Athena Pronaia at Delphi. Online unter: https://webhelper.brown.edu/joukowsky/courses/greekpast/4715.html (Zugriff: 06.12.2025)</em></li>
+      <li>Museum von Delphi (2025):<em>The temple of Athena Pronaia. Online verfügbar unter: https://delphi.culture.gr/the-temple-of-athina-pronaina/ (Zugriff: 06.12.2025)</em></li>
+      <li>ResEFE (2022a): <em>Delphes : les vestiges sur la terrasse de Marmaria 2017–2021. In: Bulletin archéologique des Écoles françaises à l’étranger, Griechenland</em></li>
+      <li>ResEFE (2022b): <em>La pierre à Delphes: matériaux et carrières (2021). In: Bulletin archéologique des Écoles françaises à l’étranger, Griechenland</em></li>
+      <li>Lepsius, R. (1890): <em>Griechische Marmorstudien. Berlin: Verlag der Königlichen Akademie der Wissenschaften</em></li>
+      <li>Pausanias (1986–1989): <em>Reisen in Griechenland. Gesamtausgabe. Hrsg. von Felix Eckstein, übersetzt von Ernst Meyer. 3 Bände. Zürich/München: Artemis & Winkler</em></li>
+
+  </ul>
+</div>
+
+<div class="card">
+<p data-de> Das Heiligtum der Athena <span class="tooltip"> Pronaia
+  <span class="tooltiptext">Der Name "Pronaia" bedeutet "die vor dem Tempel Stehende"</span>
+</span> liegt auf der Marmaria-Terrasse, etwa 800 Meter östlich des Apollontempels, und bildete den ersten sakralen Bereich für Besucher, die sich Delphi von Osten näherten. Der ältere Tempel befand sich im gefährdeteren östlichen Teil der Terrasse, während der spätere Neubau aus Sicherheitsgründen weiter westlich errichtet wurde. Der Vergleich der beiden Bauten zeigt einen architektonischen Wandel von einer reich geschmückten Anlage hin zu einer funktionaleren und stabileren Tempelform. Da die Gebäude heute nur noch fragmentarisch erhalten sind und eindeutige Inschriften fehlen, bleiben Funktion und genaue Zuordnung der einzelnen Baureste teilweise unklar.</p>
+
+<p data-en style="display:none">
+The sanctuary of Athena <span class="tooltip">Pronaia
+  <span class="tooltiptext">The name “Pronaia” means “she who stands before the temple”</span>
+</span> is located on the Marmaria terrace, about 800 meters east of the Temple of Apollo. It formed the first sacred area encountered by visitors approaching Delphi from the east. The older temple stood in the more hazardous eastern part of the terrace, while the later temple was built further west for safety reasons. Comparing the two structures reveals an architectural shift from a richly decorated building to a more functional and structurally stable temple form. Due to the fragmentary state of preservation and the lack of clear inscriptions, the exact function and attribution of the remains remain partly uncertain.
+</p>
+
+
+<p data-de>Der ältere Tempel der Athena Pronaia wurde in der  <span class="tooltip">archaischen Epoche
+  <span class="tooltiptext">Epoche der griechischen Architektur ca. 800–480 v. Chr.</span>
+</span>errichtet und folgte in seiner Bauweise den traditionellen Prinzipien des frühgriechischen Tempelbaus. Er besaß einen rechteckigen Grundriss und war vermutlich als Peripteros mit umlaufender Säulenstellung konzipiert. Die Bauweise war insgesamt vergleichsweise massiv und funktional, wobei die architektonische Ausarbeitung noch nicht die strenge Symmetrie und Proportionslehre späterer Epochen erreichte. Die Orientierung des Baus passte sich stark an die natürliche Topographie der Marmaria-Terrasse an.
+Als Baumaterial wurde überwiegend lokaler Kalkstein verwendet, der in der Region Delphi leicht verfügbar war. Dieses Material kam vor allem für Fundamente, Mauern und tragende Bauteile zum Einsatz. Feinere architektonische Elemente wie Säulen oder Kapitelle bestanden teilweise aus besser bearbeitetem Stein, möglicherweise auch aus Marmor, wobei diese nur in geringem Umfang verwendet wurden. Die Materialwahl zeigt eine pragmatische Bauweise, die auf lokale Ressourcen zurückgriff und den kultischen Zweck des Gebäudes in den Vordergrund stellte.
+
+
+<p data-en style="display:none">The older Temple of Athena dates from the <span class="tooltip">Archaic period
+  <span class="tooltiptext">Greek architectural period around 800–480 BC</span>
+</span> and followed a functional construction using local limestone. The new 4th century BC temple shows the characteristics of late classical style with clear articulation and marble.</p>
+
+<div class="figure-row">
+
+  <figure class="figure-wrapper">
+    <img src="erhaltungszustand alter tempel.jpg" alt="Erhaltungszustand alter Tempel">
+
+    <div class="img-source">
+      ⓘ
+      <span>Bildquelle: https://webhelper.brown.edu/joukowsky/courses/greekpast/files/3110151.jpg</span>
+    </div>
+
+    <figcaption>Abb. 9: Alter Athenatempel – Erhaltungszustand</figcaption>
+  </figure>
+
+  <figure class="figure-wrapper">
+    <img src="alter tempel ansicht.jpg" alt="Rekonstruktion alter Tempel">
+
+    <div class="img-source">
+      ⓘ
+      <span>Bildquelle: https://webhelper.brown.edu/joukowsky/courses/greekpast/files/3109059.jpg</span>
+    </div>
+
+    <figcaption>Abb. 10: Alter Athenatempel – Rekonstruktion</figcaption>
+  </figure>
+
+</div>
+
+
+<p data-de> Es wurde hauptsächlich lokaler Kalkstein verwendet, der in der Nähe von Delphi leicht zu finden war. Dieses Material wurde vor allem für Fundamente, Mauern und tragende Bauteile eingesetzt.  Das Material zeigt eine einfache Bauweise, die auf lokale Ressourcen zurückgriff und den religiösen Zweck des Gebäudes in den Vordergrund stellte.</p>
+<p data-de>Der neue Tempel der Athena Pronaia wurde im 4. Jahrhundert v. Chr. gebaut. Er ist ein Beispiel für die Architektur der späten Klassik. Er ist systematischer und besser geplant als der ältere Tempel. Auch hier war der Grundriss rechteckig, aber der Bau hatte eine klarere Gliederung, ausgewogene Proportionen und eine stabilere Fundamentierung. Die Terrasse wurde an einem sicheren Standort gebaut, weil man die Risiken des Geländes kennt.
+
+Beim Baumaterial gibt es eine bessere und größere Auswahl. Neben Kalkstein für Fundamente und tragende Strukturen wurde auch Marmor für sichtbare Architekturteile wie Säulen und Kapitelle verwendet. Diese Materialkombination machte den Bau schöner und passte zur klassischen Architektur. Sie zeigt, dass die Bautechnik besser geworden ist und dass es jetzt genauer gearbeitet wird.</p>
+
+<figure class="figure-wrapper">
+  <img src="neuer Tempel.jpg" alt="Erhaltungszustand">
+
+  <div class="img-source">
+    ⓘ
+    <span>Bildquelle: https://delphi.culture.gr/wp-content/uploads/2020/01/2.%CE%9D%CE%B1%CF%8C%CF%82-%CE%91%CE%B8%CE%B7%CE%BD%CE%AC%CF%82-%CE%BB%CE%AE%CF%88%CE%B7-%CE%B1%CF%80%CF%8C-%CE%92..jpg</span>
+  </div>
+
+  <figcaption>Abb. 11: neuer Athenatempel – Rekonstruktion</figcaption>
+</figure>
+
+</div>
+</section>
+
+
+<footer>
+Digitale Ausstellung · Delphi · Julie Schmitt · Anna-Luisa Sauer · Belgisa Duman 
+</footer>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-de]').forEach(e=>e.style.display=l==='de'?'':'none');
+  document.querySelectorAll('[data-en]').forEach(e=>e.style.display=l==='en'?'':'none');
+}
+
+function toggleSources(id){
+  const box = document.getElementById(id);
+  box.classList.toggle('open');
+}
+</script>
+
+
+</body>
+</html>
